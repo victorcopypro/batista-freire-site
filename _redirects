@@ -1,0 +1,7 @@
+# Redireciona as URLs do site antigo para não perder autoridade no Google
+/index.php                    /                        301
+/escritorio.php               /#escritorio             301
+/direito-do-agronegocio.php   /#areas                  301
+/equipe.php                   /#escritorio             301
+/blog.php                     /#conteudos              301
+/contato.php                  /#contato                301
