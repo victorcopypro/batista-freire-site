@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Advogado empresarial para conta PJ bloqueada, falecimento de sócio, citação judicial e cobrança de clientes. Alphaville (Barueri/SP) e online em todo o Brasil.">
 <meta name="author" content="Batista Freire Advocacia">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="noindex, follow">
 <meta name="geo.region" content="BR-SP"><meta name="geo.placename" content="Barueri">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="https://batistafreire.com/llms.txt" title="llms.txt">
@@ -428,7 +428,7 @@ details p{margin:0 0 20px;color:var(--mute)}
 @media(max-width:860px){.posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -18px 0;padding:0 18px 8px;scrollbar-width:none}.posts::-webkit-scrollbar{display:none}.post{flex:0 0 82%}}
 </style>
 <section id="conteudos"><div class="wrap">
-  <div class="head2"><div><div class="kick">Conteúdos para empresários</div><h2>Artigos sobre direito empresarial para decidir com informação.</h2></div><a class="all" href="/blog">Ver todos os conteúdos →</a></div>
+  <div class="head2"><div><div class="kick">Conteúdos para empresários</div><h2>Artigos sobre direito empresarial para decidir com informação.</h2></div><a class="all" href="blog.html">Ver todos os conteúdos →</a></div>
   <div class="posts" id="posts"></div>
   </div></section>
 
@@ -465,7 +465,7 @@ form .note{font-size:12.5px;color:var(--mute);margin:0}
     <label>WhatsApp<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel"></label>
     <label>O que aconteceu?<textarea id="resumo" name="resumo" placeholder="Ex.: a conta da empresa foi bloqueada ontem e não sei de qual processo é."></textarea></label>
     <label class="hp" aria-hidden="true">Não preencha este campo<input id="hp" tabindex="-1" autocomplete="off"></label>
-    <label class="chk"><input type="checkbox" id="ok"> <span>Entendo que a mensagem será aberta no WhatsApp e que este contato não gera contratação nem relação advogado-cliente. <a href="/politica-de-privacidade">Política de privacidade</a>.</span></label>
+    <label class="chk"><input type="checkbox" id="ok"> <span>Entendo que a mensagem será aberta no WhatsApp e que este contato não gera contratação nem relação advogado-cliente. <a href="politica-de-privacidade.html">Política de privacidade</a>.</span></label>
     <button class="btn pri" type="submit"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Abrir mensagem no WhatsApp</button>
     <p class="formout" id="out" role="status"></p>
     <p class="note">Nada é enviado antes da sua confirmação no aplicativo.</p>
@@ -488,7 +488,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 <footer><div class="wrap">
   <div><a class="mono" href="#topo"><b>B|F</b><span>Batista Freire<small>Advocacia</small></span></a><p style="margin-top:16px">Dr. José Raphael · OAB a inserir<br>Atendimento em todo o Brasil</p></div>
   <div><h4>Contato</h4><ul><li><span>(45) 98800-2121</span></li><li><span>Av. Cauaxi, 293, Sala 1901<br>Alphaville, Barueri/SP</span></li><li><a href="https://www.instagram.com/batistafreireadvocacia/">Instagram</a></li><li><a href="https://www.linkedin.com/company/batistafreireadvocacia">LinkedIn</a></li><li><a href="https://goo.gl/maps/hhZiLA4sSBJRqgaz8">Google Maps</a></li></ul></div>
-  <div><h4>Navegação</h4><ul><li><a href="#situacoes">Situações urgentes</a></li><li><a href="#areas">Atuação</a></li><li><a href="#escritorio">O escritório</a></li><li><a href="/blog">Conteúdos</a></li><li><a href="/politica-de-privacidade">Privacidade e cookies</a></li></ul></div>
+  <div><h4>Navegação</h4><ul><li><a href="#situacoes">Situações urgentes</a></li><li><a href="#areas">Atuação</a></li><li><a href="#escritorio">O escritório</a></li><li><a href="blog.html">Conteúdos</a></li><li><a href="politica-de-privacidade.html">Privacidade e cookies</a></li></ul></div>
   <p class="legal">© 2026 Batista Freire Advocacia · Advogado empresarial em Alphaville (Barueri/SP) com atendimento online em todo o Brasil. Conteúdo de caráter informativo, conforme o Código de Ética e Disciplina da OAB e o Provimento 205/2021.</p>
 </div></footer>
 <a class="bar" data-wa="Olá! Vim pelo site e quero falar com um advogado." href="#contato"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Falar com o advogado no WhatsApp</a>
@@ -498,21 +498,21 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 const WA='5545988002121';
 const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 const urg=[
- ['Conta bancária da empresa bloqueada','Penhora online via Sisbajud que trava pagamentos, folha e fornecedores. Identificação do processo, valores impenhoráveis e pedido de liberação do excesso.','/conta-bancaria-empresa-bloqueada'],
- ['O sócio faleceu','O que o contrato social prevê, como ficam herdeiros, gestão, quotas e apuração de haveres sem paralisar a empresa.','/socio-faleceu'],
- ['Recebeu citação ou intimação','A empresa foi chamada em um processo ou execução. Leitura do mandado, contagem do prazo e estratégia de defesa antes que ele corra.','/empresa-recebeu-citacao-ou-intimacao'],
- ['Cliente não pagou','Recuperação de crédito: avaliação de contrato, duplicata ou cheque, valor e patrimônio do devedor para decidir entre notificação, protesto, ação de cobrança ou execução.','/cliente-nao-pagou-cobranca-judicial']
+ ['Conta bancária da empresa bloqueada','Penhora online via Sisbajud que trava pagamentos, folha e fornecedores. Identificação do processo, valores impenhoráveis e pedido de liberação do excesso.','conta-bancaria-empresa-bloqueada.html'],
+ ['O sócio faleceu','O que o contrato social prevê, como ficam herdeiros, gestão, quotas e apuração de haveres sem paralisar a empresa.','socio-faleceu.html'],
+ ['Recebeu citação ou intimação','A empresa foi chamada em um processo ou execução. Leitura do mandado, contagem do prazo e estratégia de defesa antes que ele corra.','empresa-recebeu-citacao-ou-intimacao.html'],
+ ['Cliente não pagou','Recuperação de crédito: avaliação de contrato, duplicata ou cheque, valor e patrimônio do devedor para decidir entre notificação, protesto, ação de cobrança ou execução.','cliente-nao-pagou-cobranca-judicial.html']
 ];
 const out=[
- ['Conflito entre sócios','Saída de sócio, desconfiança na gestão, prestação de contas e dissolução parcial.','/conflito-entre-socios'],
- ['Contratos empresariais','Revisão e elaboração de contratos com clientes, fornecedores e parceiros para reduzir inadimplência e litígio.','/contratos-empresariais'],
- ['Defesa em execuções','Empresa ou sócio sendo cobrado judicialmente: embargos, negociação e proteção patrimonial dentro da lei.','/defesa-em-execucao']
+ ['Conflito entre sócios','Saída de sócio, desconfiança na gestão, prestação de contas e dissolução parcial.','conflito-entre-socios.html'],
+ ['Contratos empresariais','Revisão e elaboração de contratos com clientes, fornecedores e parceiros para reduzir inadimplência e litígio.','contratos-empresariais.html'],
+ ['Defesa em execuções','Empresa ou sócio sendo cobrado judicialmente: embargos, negociação e proteção patrimonial dentro da lei.','defesa-em-execucao.html']
 ];
 const ans=[
- {q:'Conta PJ bloqueada pelo Sisbajud: o que fazer?',a:'Descubra o número do processo e o valor bloqueado. A empresa tem 5 dias, a partir da intimação, para provar que o valor é impenhorável ou que houve excesso.',l:['Consulte o extrato e o internet banking','Separe comprovantes de folha e tributos','Não abra outra conta para driblar a ordem'],law:'Art. 854, §§ 1º e 3º, do CPC',h:'/conta-bancaria-empresa-bloqueada'},
- {q:'O sócio faleceu: o que acontece com a empresa?',a:'A empresa não precisa parar. Em regra, a quota é liquidada e paga aos herdeiros, salvo se o contrato social prever outra solução ou houver acordo para os herdeiros entrarem.',l:['Leia a cláusula de falecimento do contrato social','Defina quem assina pela empresa','Não pague haveres sem cálculo formal'],law:'Art. 1.028 do Código Civil',h:'/socio-faleceu'},
- {q:'A empresa recebeu citação: qual é o prazo?',a:'Na maioria das ações, a empresa tem 15 dias úteis para contestar. Em execução, são 3 dias para pagar e 15 para embargos. Perder o prazo pode gerar revelia ou penhora.',l:['Anote a data de recebimento','Guarde o mandado e o envelope','Reúna contratos e comprovantes do caso'],law:'Arts. 335, 829 e 915 do CPC',h:'/empresa-recebeu-citacao-ou-intimacao'},
- {q:'Cliente não pagou: processar ou protestar?',a:'Com contrato, duplicata ou cheque, o protesto em cartório costuma ser o primeiro passo, por ser rápido e barato. Se não resolver, cabe ação de cobrança ou execução, dentro do prazo de prescrição.',l:['Reúna contrato, notas e comprovantes de entrega','Confira o prazo: 5 anos para dívida documentada','Verifique se o devedor tem bens'],law:'Lei 9.492/1997 e art. 206, § 5º, I, do CC',h:'/cliente-nao-pagou-cobranca-judicial'}
+ {q:'Conta PJ bloqueada pelo Sisbajud: o que fazer?',a:'Descubra o número do processo e o valor bloqueado. A empresa tem 5 dias, a partir da intimação, para provar que o valor é impenhorável ou que houve excesso.',l:['Consulte o extrato e o internet banking','Separe comprovantes de folha e tributos','Não abra outra conta para driblar a ordem'],law:'Art. 854, §§ 1º e 3º, do CPC',h:'conta-bancaria-empresa-bloqueada.html'},
+ {q:'O sócio faleceu: o que acontece com a empresa?',a:'A empresa não precisa parar. Em regra, a quota é liquidada e paga aos herdeiros, salvo se o contrato social prever outra solução ou houver acordo para os herdeiros entrarem.',l:['Leia a cláusula de falecimento do contrato social','Defina quem assina pela empresa','Não pague haveres sem cálculo formal'],law:'Art. 1.028 do Código Civil',h:'socio-faleceu.html'},
+ {q:'A empresa recebeu citação: qual é o prazo?',a:'Na maioria das ações, a empresa tem 15 dias úteis para contestar. Em execução, são 3 dias para pagar e 15 para embargos. Perder o prazo pode gerar revelia ou penhora.',l:['Anote a data de recebimento','Guarde o mandado e o envelope','Reúna contratos e comprovantes do caso'],law:'Arts. 335, 829 e 915 do CPC',h:'empresa-recebeu-citacao-ou-intimacao.html'},
+ {q:'Cliente não pagou: processar ou protestar?',a:'Com contrato, duplicata ou cheque, o protesto em cartório costuma ser o primeiro passo, por ser rápido e barato. Se não resolver, cabe ação de cobrança ou execução, dentro do prazo de prescrição.',l:['Reúna contrato, notas e comprovantes de entrega','Confira o prazo: 5 anos para dívida documentada','Verifique se o devedor tem bens'],law:'Lei 9.492/1997 e art. 206, § 5º, I, do CC',h:'cliente-nao-pagou-cobranca-judicial.html'}
 ];
 document.getElementById('answers').innerHTML=ans.map(x=>`<article class="answer"><h3>${x.q}</h3><p>${x.a}</p><ul>${x.l.map(i=>`<li>${i}</li>`).join('')}</ul><p class="law"><b>Base legal:</b> ${x.law}</p><a class="go" href="${x.h}">Ver o guia completo →</a></article>`).join('');
 const card=(a,i)=>`<a class="card" href="${a[2]}"><div class="n">${String(i+1).padStart(2,'0')}</div><h3>${a[0]}</h3><p>${a[1]}</p><span class="more">Entender a situação →</span></a>`;
@@ -522,9 +522,9 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 const faq=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].find(g=>g['@type']==='FAQPage').mainEntity;
 document.getElementById('faqlist').innerHTML=faq.map(q=>`<details><summary>${esc(q.name)}</summary><p>${esc(q.acceptedAnswer.text)}</p></details>`).join('');
 const posts=[
- ['Conta bloqueada','Conta PJ bloqueada pelo Sisbajud: como descobrir de qual processo é a ordem','5 min','/blog/conta-pj-bloqueada-sisbajud-descobrir-processo','Sem o número do processo, não há como contestar o bloqueio. Veja onde encontrar essa informação e o que fazer em seguida.'],
- ['Sociedade','O sócio faleceu: os herdeiros passam a mandar na empresa?','5 min','/blog/socio-faleceu-herdeiros-mandam-na-empresa','Herdar a quota não é o mesmo que entrar na sociedade, e entrar na sociedade não é o mesmo que administrar a empresa.'],
- ['Cobrança','Cliente não pagou: quando vale protestar antes de processar','4 min','/blog/cliente-nao-pagou-protestar-antes-de-processar','O protesto é um dos caminhos mais rápidos para receber de um cliente inadimplente. Mas nem sempre é o primeiro passo certo.']
+ ['Conta bloqueada','Conta PJ bloqueada pelo Sisbajud: como descobrir de qual processo é a ordem','5 min','blog/conta-pj-bloqueada-sisbajud-descobrir-processo.html','Sem o número do processo, não há como contestar o bloqueio. Veja onde encontrar essa informação e o que fazer em seguida.'],
+ ['Sociedade','O sócio faleceu: os herdeiros passam a mandar na empresa?','5 min','blog/socio-faleceu-herdeiros-mandam-na-empresa.html','Herdar a quota não é o mesmo que entrar na sociedade, e entrar na sociedade não é o mesmo que administrar a empresa.'],
+ ['Cobrança','Cliente não pagou: quando vale protestar antes de processar','4 min','blog/cliente-nao-pagou-protestar-antes-de-processar.html','O protesto é um dos caminhos mais rápidos para receber de um cliente inadimplente. Mas nem sempre é o primeiro passo certo.']
 ];
 document.getElementById('posts').innerHTML=posts.map(p=>`<a class="post" href="${p[3]}"><div class="cat">${p[0]}</div><h3>${p[1]}</h3><p>${p[4]}</p><span>Leitura de ${p[2]}</span></a>`).join('');
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
