@@ -1,30 +1,24 @@
 # Batista Freire Advocacia
 
-> Escritório de advocacia empresarial com sede em Alphaville (Barueri/SP) e atendimento online para empresas e empresários de todo o Brasil. Atua em situações que ameaçam o caixa, a sociedade ou a operação da empresa. Advogado responsável: Dr. José Raphael.
-
-## Situações atendidas
-- Conta bancária da empresa bloqueada por penhora online (Sisbajud): identificação do processo, impenhorabilidade e liberação de excesso (art. 854 do CPC).
-- Falecimento de sócio: continuidade da empresa, herdeiros, quotas e apuração de haveres (art. 1.028 do Código Civil).
-- Citação ou intimação judicial: prazos de defesa, contestação e embargos à execução (arts. 335, 829 e 915 do CPC).
-- Cliente inadimplente: notificação, protesto de títulos (Lei 9.492/1997), ação de cobrança e execução.
-- Conflito entre sócios, contratos empresariais e defesa em execuções.
+> Escritório de advocacia empresarial com sede em Alphaville (Barueri/SP) e atendimento online para empresas e empresários de todo o Brasil. Advogado responsável: Dr. José Raphael, OAB/PR 9.583.
 
 ## Páginas
-- [Página inicial](https://joseraphaelbfeducacao.com.br/): visão geral, respostas diretas para as primeiras 48 horas e perguntas frequentes com base legal.
+- [Página inicial](https://joseraphaelbfeducacao.com.br/)
 - [Conta bancária da empresa bloqueada pelo Sisbajud: o que fazer](https://joseraphaelbfeducacao.com.br/conta-bancaria-empresa-bloqueada): Conta PJ bloqueada por ordem judicial via Sisbajud? Veja como identificar o processo, o prazo de 5 dias para contestar o bloqueio e como pedir a liberação de valores.
 - [O sócio faleceu: o que acontece com a empresa](https://joseraphaelbfeducacao.com.br/socio-faleceu): Falecimento de sócio: veja o que o Código Civil prevê, se os herdeiros entram na sociedade, como funciona a apuração de haveres e o que fazer para a empresa não parar.
 - [A empresa recebeu uma citação ou intimação: prazos e o que fazer](https://joseraphaelbfeducacao.com.br/empresa-recebeu-citacao-ou-intimacao): Sua empresa recebeu citação ou intimação judicial? Entenda a diferença, os prazos de defesa (15 dias úteis, execução em 3 dias) e o que fazer antes que o prazo corra.
 - [Cliente não pagou: como a empresa pode cobrar](https://joseraphaelbfeducacao.com.br/cliente-nao-pagou-cobranca-judicial): Cliente inadimplente? Veja quando usar notificação, protesto em cartório, ação monitória ou execução, quais documentos valem e o prazo de 5 anos para cobrar.
+- [Conflito entre sócios: caminhos para resolver sem paralisar a empresa](https://joseraphaelbfeducacao.com.br/conflito-entre-socios): Conflito com sócio? Entenda os direitos de cada sócio, a prestação de contas, a saída da sociedade, a exclusão e a dissolução parcial com apuração de haveres.
+- [Contratos empresariais: proteção antes do problema](https://joseraphaelbfeducacao.com.br/contratos-empresariais): Contratos com clientes, fornecedores e parceiros: o que não pode faltar, como transformar o contrato em título executivo e reduzir inadimplência e litígios.
+- [Defesa em execução: o que a empresa pode fazer](https://joseraphaelbfeducacao.com.br/defesa-em-execucao): Empresa ou sócio executado? Veja os prazos de 3 dias para pagar e 15 dias para embargos, quando cabe exceção de pré-executividade e como negociar a dívida.
 - [Conteúdos](https://joseraphaelbfeducacao.com.br/blog)
 - [Conta PJ bloqueada pelo Sisbajud: como descobrir de qual processo é a ordem](https://joseraphaelbfeducacao.com.br/blog/conta-pj-bloqueada-sisbajud-descobrir-processo): Passo a passo para descobrir de qual processo é o bloqueio da conta da empresa: o que pedir ao banco, onde consultar o CNPJ e o que fazer dentro do prazo de 5 dias.
 - [O sócio faleceu: os herdeiros passam a mandar na empresa?](https://joseraphaelbfeducacao.com.br/blog/socio-faleceu-herdeiros-mandam-na-empresa): Quando um sócio morre, os herdeiros viram sócios? Entenda o art. 1.028 do Código Civil, a diferença entre herdar quota e administrar a empresa e o que diz o contrato social.
 - [Cliente não pagou: quando vale protestar antes de processar](https://joseraphaelbfeducacao.com.br/blog/cliente-nao-pagou-protestar-antes-de-processar): Protesto em cartório ou processo judicial? Veja quando o protesto resolve a inadimplência, quais documentos podem ser protestados e como ele interrompe a prescrição.
-- [Política de privacidade](https://joseraphaelbfeducacao.com.br/politica-de-privacidade)
 
 ## Contato
 - WhatsApp: +55 41 8749-9804
 - Endereço: Av. Cauaxi, 293, Sala 1901, Alphaville, Barueri/SP
-- Instagram: https://www.instagram.com/batistafreireadvocacia/
 
 ## Observação
 Conteúdo de caráter informativo, conforme o Código de Ética e Disciplina da OAB. Não substitui a análise individual do caso.
