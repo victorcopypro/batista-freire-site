@@ -22,4 +22,4 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
-Sitemap: https://batistafreire.com/sitemap.xml
+Sitemap: https://joseraphaeleducacao.com.br/sitemap.xml
