@@ -252,7 +252,7 @@ header.open .drawer{display:block}
 </style>
 <header id="hd"><div class="wrap">
   <a class="mono" href="#topo" aria-label="Batista Freire Advocacia, início"><b>B|F</b><span>Batista Freire<small>Advocacia</small></span></a>
-  <nav aria-label="Principal"><a href="#situacoes">Situações</a><a href="#primeiras-horas">Primeiras 48h</a><a href="#areas">Atuação</a><a href="#escritorio">O escritório</a><a href="#atendimento">Atendimento</a><a href="#conteudos">Conteúdos</a><a href="#contato">Contato</a></nav>
+  <nav aria-label="Principal"><a href="#busca">Buscar</a><a href="#situacoes">Situações</a><a href="#primeiras-horas">Primeiras 48h</a><a href="#areas">Atuação</a><a href="#escritorio">O escritório</a><a href="#atendimento">Atendimento</a><a href="#conteudos">Conteúdos</a><a href="#contato">Contato</a></nav>
   <button class="menu" id="mb" aria-label="Abrir menu" aria-expanded="false" aria-controls="dr"><i></i></button>
   <a class="btn pri hbtn" data-wa="Olá! Vim pelo site e quero falar com um advogado sobre a minha empresa." href="#contato" aria-label="Falar com advogado no WhatsApp"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg><span class="t">Falar com advogado</span></a>
 </div>
@@ -295,6 +295,59 @@ header.open .drawer{display:block}
     <figcaption><b>Dr. José Raphael</b>Advogado responsável · OAB/PR 9.583</figcaption>
   </figure>
 </div></section>
+
+<!-- BUSCA -->
+<style>
+.busca{background:var(--soft,#f2f3f5);padding:44px 0;border-bottom:1px solid var(--line,#e2e5ea)}
+.busca .in{max-width:760px;margin:0 auto;padding:0 20px}
+.busca h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px}
+.busca p.sub{color:var(--mute,#56657a);margin:0 0 16px;font-size:15.5px}
+.busca form{display:flex;gap:8px;background:transparent;padding:0;border-radius:0}
+.busca input{flex:1;font:16px Inter,system-ui,sans-serif;padding:14px 16px;border:1.5px solid #cfd8e4;border-radius:8px;background:#fff;color:#0b2341;min-height:52px}
+.busca input:focus{border-color:#1d4a85;outline:none}
+.busca button{min-height:52px;padding:0 20px;border:0;border-radius:8px;background:#0b2341;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;width:auto}
+.busca .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.busca .chips button{min-height:36px;padding:6px 12px;background:#fff;color:#0b2341;border:1px solid #dfe2e6;border-radius:999px;font:500 13.5px Inter,sans-serif}
+.busca .chips button:hover{border-color:#8c2b22}
+.busca .res{display:grid;gap:10px;margin-top:16px}
+.busca .res a{display:block;background:#fff;border:1px solid #e2e5ea;border-radius:10px;padding:14px 16px;text-decoration:none;color:#0b2341}
+.busca .res a:hover{border-color:#8c2b22}
+.busca .res b{display:block;font:700 16.5px "Libre Caslon Text",Georgia,serif;margin:2px 0 4px}
+.busca .res span{font-size:12.5px;color:#8c2b22;font-weight:600}
+.busca .res em{display:block;font-style:normal;font-size:14px;color:#56657a}
+.busca .none{background:#0b2341;color:#fff;border-radius:10px;padding:18px}
+.busca .none p{color:#c9d6e8;margin:0 0 12px}
+.busca .none a{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:6px;padding:12px 18px;text-decoration:none;font-weight:600}
+@media(max-width:520px){.busca button[type=submit]{padding:0 14px}}
+</style>
+<section class="busca" id="busca"><div class="in">
+<h2>O que está acontecendo com a sua empresa?</h2>
+<p class="sub">Digite em poucas palavras. Ex.: conta bloqueada, sócio, citação, cliente não pagou.</p>
+<form id="bq-f" role="search"><label for="bq" class="sr" style="position:absolute;left:-9999px">Buscar no site</label><input id="bq" type="search" placeholder="Buscar situação ou assunto" autocomplete="off" enterkeyhint="search"><button type="submit">Buscar</button></form>
+<div class="chips" id="bq-c"></div>
+<div class="res" id="bq-r" aria-live="polite"></div>
+</div></section>
+<script>
+{
+const WA='554187499804';
+const chips=['Conta bloqueada','Sócio faleceu','Citação','Cliente não pagou','Conflito com sócio','Execução','Contrato'];
+const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=document.getElementById('bq-f'),q=document.getElementById('bq'),r=document.getElementById('bq-r'),c=document.getElementById('bq-c');
+c.innerHTML=chips.map(x=>`<button type="button">${x}</button>`).join('');
+let idx=null;
+const load=()=>idx?Promise.resolve(idx):fetch('/search-index.json').then(x=>x.json()).then(j=>idx=j.map(i=>({...i,_t:n(i.t),_a:n(i.t+' '+i.d+' '+i.k)}))).catch(()=>idx=[]);
+const run=()=>{const v=q.value.trim();if(v.length<2){r.innerHTML='';return}
+ load().then(list=>{const terms=n(v).split(/\s+/).filter(t=>t.length>1);
+  const hits=list.map(i=>{let s=0;for(const t of terms){if(i._t.includes(t))s+=3;else if(i._a.includes(t))s+=1;else return null}return [s,i]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,6);
+  if(!hits.length){const m=`Olá! Vim pelo site e pesquisei sobre: "${v}". Quero falar com um advogado sobre isso.`;
+   r.innerHTML=`<div class="none"><p>Não encontramos um conteúdo sobre "${esc(v)}" ainda. Conte a sua situação diretamente ao advogado.</p><a href="https://wa.me/${WA}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a></div>`;return}
+  r.innerHTML=hits.map(([,i])=>`<a href="${esc(i.u)}"><span>${esc(i.c)}</span><b>${esc(i.t)}</b><em>${esc(i.d)}</em></a>`).join('')})};
+f.addEventListener('submit',e=>{e.preventDefault();run()});
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,200)});
+c.addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){q.value=e.target.textContent;run()}});
+}
+</script>
 
 <!-- 3. SITUAÇÕES URGENTES -->
 <style>

@@ -95,6 +95,59 @@ footer{background:var(--soft);border-top:1px solid var(--line);color:var(--mute)
 
 <a class="btn" href="https://wa.me/554187499804?text=Ol%C3%A1%21%20Vim%20pelo%20blog%20e%20quero%20falar%20com%20um%20advogado." target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg>Falar com um advogado sobre o meu caso</a>
 </div></section>
+<!-- BUSCA -->
+<style>
+.busca{background:var(--soft,#f2f3f5);padding:44px 0;border-bottom:1px solid var(--line,#e2e5ea)}
+.busca .in{max-width:760px;margin:0 auto;padding:0 20px}
+.busca h2{font-size:clamp(22px,3vw,28px);margin:0 0 6px}
+.busca p.sub{color:var(--mute,#56657a);margin:0 0 16px;font-size:15.5px}
+.busca form{display:flex;gap:8px;background:transparent;padding:0;border-radius:0}
+.busca input{flex:1;font:16px Inter,system-ui,sans-serif;padding:14px 16px;border:1.5px solid #cfd8e4;border-radius:8px;background:#fff;color:#0b2341;min-height:52px}
+.busca input:focus{border-color:#1d4a85;outline:none}
+.busca button{min-height:52px;padding:0 20px;border:0;border-radius:8px;background:#0b2341;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;width:auto}
+.busca .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.busca .chips button{min-height:36px;padding:6px 12px;background:#fff;color:#0b2341;border:1px solid #dfe2e6;border-radius:999px;font:500 13.5px Inter,sans-serif}
+.busca .chips button:hover{border-color:#8c2b22}
+.busca .res{display:grid;gap:10px;margin-top:16px}
+.busca .res a{display:block;background:#fff;border:1px solid #e2e5ea;border-radius:10px;padding:14px 16px;text-decoration:none;color:#0b2341}
+.busca .res a:hover{border-color:#8c2b22}
+.busca .res b{display:block;font:700 16.5px "Libre Caslon Text",Georgia,serif;margin:2px 0 4px}
+.busca .res span{font-size:12.5px;color:#8c2b22;font-weight:600}
+.busca .res em{display:block;font-style:normal;font-size:14px;color:#56657a}
+.busca .none{background:#0b2341;color:#fff;border-radius:10px;padding:18px}
+.busca .none p{color:#c9d6e8;margin:0 0 12px}
+.busca .none a{display:inline-flex;align-items:center;gap:8px;background:#1f9d55;color:#fff;border-radius:6px;padding:12px 18px;text-decoration:none;font-weight:600}
+@media(max-width:520px){.busca button[type=submit]{padding:0 14px}}
+</style>
+<section class="busca" id="busca"><div class="in">
+<h2>O que está acontecendo com a sua empresa?</h2>
+<p class="sub">Digite em poucas palavras. Ex.: conta bloqueada, sócio, citação, cliente não pagou.</p>
+<form id="bq-f" role="search"><label for="bq" class="sr" style="position:absolute;left:-9999px">Buscar no site</label><input id="bq" type="search" placeholder="Buscar situação ou assunto" autocomplete="off" enterkeyhint="search"><button type="submit">Buscar</button></form>
+<div class="chips" id="bq-c"></div>
+<div class="res" id="bq-r" aria-live="polite"></div>
+</div></section>
+<script>
+{
+const WA='554187499804';
+const chips=['Conta bloqueada','Sócio faleceu','Citação','Cliente não pagou','Conflito com sócio','Execução','Contrato'];
+const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=document.getElementById('bq-f'),q=document.getElementById('bq'),r=document.getElementById('bq-r'),c=document.getElementById('bq-c');
+c.innerHTML=chips.map(x=>`<button type="button">${x}</button>`).join('');
+let idx=null;
+const load=()=>idx?Promise.resolve(idx):fetch('/search-index.json').then(x=>x.json()).then(j=>idx=j.map(i=>({...i,_t:n(i.t),_a:n(i.t+' '+i.d+' '+i.k)}))).catch(()=>idx=[]);
+const run=()=>{const v=q.value.trim();if(v.length<2){r.innerHTML='';return}
+ load().then(list=>{const terms=n(v).split(/\s+/).filter(t=>t.length>1);
+  const hits=list.map(i=>{let s=0;for(const t of terms){if(i._t.includes(t))s+=3;else if(i._a.includes(t))s+=1;else return null}return [s,i]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,6);
+  if(!hits.length){const m=`Olá! Vim pelo site e pesquisei sobre: "${v}". Quero falar com um advogado sobre isso.`;
+   r.innerHTML=`<div class="none"><p>Não encontramos um conteúdo sobre "${esc(v)}" ainda. Conte a sua situação diretamente ao advogado.</p><a href="https://wa.me/${WA}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Falar sobre isso no WhatsApp</a></div>`;return}
+  r.innerHTML=hits.map(([,i])=>`<a href="${esc(i.u)}"><span>${esc(i.c)}</span><b>${esc(i.t)}</b><em>${esc(i.d)}</em></a>`).join('')})};
+f.addEventListener('submit',e=>{e.preventDefault();run()});
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,200)});
+c.addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){q.value=e.target.textContent;run()}});
+}
+</script>
+
 <main><div class="wrap narrow">
 <p>Guias práticos para empresários sobre bloqueio de contas, sociedade, processos judiciais e cobrança. Cada conteúdo traz o que fazer primeiro, os documentos que ajudam e a base legal.</p><div class="rel"><a href="/blog/conta-pj-bloqueada-sisbajud-descobrir-processo"><span>Conta bloqueada · 5 min</span>Conta PJ bloqueada pelo Sisbajud: como descobrir de qual processo é a ordem</a><a href="/blog/socio-faleceu-herdeiros-mandam-na-empresa"><span>Sociedade · 5 min</span>O sócio faleceu: os herdeiros passam a mandar na empresa?</a><a href="/blog/cliente-nao-pagou-protestar-antes-de-processar"><span>Cobrança · 4 min</span>Cliente não pagou: quando vale protestar antes de processar</a></div><h2>Situações atendidas</h2><div class="rel"><a href="/conta-bancaria-empresa-bloqueada"><span>Situação</span>Conta bancária da empresa bloqueada</a><a href="/socio-faleceu"><span>Situação</span>O sócio faleceu</a><a href="/empresa-recebeu-citacao-ou-intimacao"><span>Situação</span>Empresa recebeu citação ou intimação</a><a href="/cliente-nao-pagou-cobranca-judicial"><span>Situação</span>Cliente não pagou</a></div>
 <p class="notice">Conteúdo informativo, conforme o Código de Ética e Disciplina da OAB. Não substitui a análise individual do caso.</p>
