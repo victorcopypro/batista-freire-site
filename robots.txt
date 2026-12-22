@@ -1,25 +1,3 @@
-# Batista Freire Advocacia
+# Indexação bloqueada temporariamente até a definição do domínio final
 User-agent: *
-Allow: /
-
-# Buscadores e assistentes de IA (GEO): acesso liberado
-User-agent: Googlebot
-Allow: /
-User-agent: Bingbot
-Allow: /
-User-agent: Google-Extended
-Allow: /
-User-agent: OAI-SearchBot
-Allow: /
-User-agent: ChatGPT-User
-Allow: /
-User-agent: GPTBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: Claude-SearchBot
-Allow: /
-
-Sitemap: https://joseraphaelbfeducacao.com.br/sitemap.xml
+Disallow: /
